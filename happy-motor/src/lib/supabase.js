@@ -4,7 +4,7 @@ const url = import.meta.env.VITE_SUPABASE_URL
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY
 
 if (!url || !key) {
-  throw new Error('Supabase keys missing. .env file check karo.')
+  throw new Error('Supabase keys are missing. Please check the .env file.')
 }
 
 export const supabase = createClient(url, key)

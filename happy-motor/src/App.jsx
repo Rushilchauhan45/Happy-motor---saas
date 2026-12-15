@@ -4,6 +4,9 @@ import Layout from './components/Layout'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import Placeholder from './pages/Placeholder'
+import Customers from './pages/Customers'
+import CarLogs from './pages/CarLogs'
+import CarServices from './pages/CarServices'
 
 function Protected({ children }) {
   const { session, loading } = useAuth()
@@ -17,11 +20,11 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/" element={<Protected><Layout /></Protected>}>
         <Route index element={<Dashboard />} />
-        <Route path="customers" element={<Placeholder title="Customers" />} />
-        <Route path="car-logs" element={<Placeholder title="Cars Daily Data" />} />
+        <Route path="customers" element={<Customers />} />        
         <Route path="rto" element={<Placeholder title="RTO Work" />} />
-        <Route path="services" element={<Placeholder title="Car Service" />} />
         <Route path="dealers" element={<Placeholder title="Dealers" />} />
+        <Route path="car-logs" element={<CarLogs />} />
+        <Route path="services" element={<CarServices />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

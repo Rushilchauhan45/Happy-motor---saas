@@ -18,7 +18,7 @@ export default function Login() {
     setBusy(true)
     const err = await login(adminId, password)
     setBusy(false)
-    if (err) setError('Admin ID ya Password galat hai.')
+    if (err) setError('Invalid Admin ID or Password.')
   }
 
   return (
