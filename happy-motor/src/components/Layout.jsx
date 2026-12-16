@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { LayoutDashboard, Users, Car, FileText, Wrench, Handshake, LogOut } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import happyMotorLogo from '../assets/happy-motor-logo.png'
 
 const links = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -17,7 +18,9 @@ export default function Layout() {
   return (
     <div className="app">
       <aside className="sidebar">
-        <div className="brand"><Car size={24} /> <span>Happy Motor</span></div>
+        <div className="brand">
+          <img className="brand-logo" src={happyMotorLogo} alt="Happy Motor Driving School" />
+        </div>
         <nav>
           {links.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} end={to === '/'}
@@ -26,9 +29,16 @@ export default function Layout() {
             </NavLink>
           ))}
         </nav>
-        <button className="nav logout" onClick={logout}>
-          <LogOut size={20} /> <span>Logout</span>
-        </button>
+        <div className="sidebar-footer">
+          <button className="nav logout" onClick={logout}>
+            <LogOut size={20} /> <span>Logout</span>
+          </button>
+          <p className="copyright">
+            <span>© 2026 Happy Motor Driving School</span>
+            <span>All rights reserved.</span>
+            <span className="developed-by">Developed by <a href="https://pixoragraphic.me" target="_blank" rel="noopener noreferrer">Pixora Graphics</a></span>
+             </p>
+        </div>
       </aside>
       <main className="content"><Outlet /></main>
     </div>

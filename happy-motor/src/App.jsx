@@ -7,6 +7,8 @@ import Placeholder from './pages/Placeholder'
 import Customers from './pages/Customers'
 import CarLogs from './pages/CarLogs'
 import CarServices from './pages/CarServices'
+import RtoWorks from './pages/RtoWorks'
+import Dealers from './pages/Dealers'
 
 function Protected({ children }) {
   const { session, loading } = useAuth()
@@ -20,9 +22,9 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/" element={<Protected><Layout /></Protected>}>
         <Route index element={<Dashboard />} />
-        <Route path="customers" element={<Customers />} />        
-        <Route path="rto" element={<Placeholder title="RTO Work" />} />
-        <Route path="dealers" element={<Placeholder title="Dealers" />} />
+        <Route path="customers" element={<Customers />} />
+        <Route path="rto" element={<RtoWorks />} />
+        <Route path="dealers" element={<Dealers />} />
         <Route path="car-logs" element={<CarLogs />} />
         <Route path="services" element={<CarServices />} />
       </Route>

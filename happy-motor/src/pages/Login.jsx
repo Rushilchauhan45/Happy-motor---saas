@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
-import { Car, LogIn } from 'lucide-react'
+import { LogIn } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import happyMotorLogo from '../assets/happy-motor-logo.png'
 
 export default function Login() {
   const { session, login } = useAuth()
@@ -24,7 +25,7 @@ export default function Login() {
   return (
     <div className="login-wrap">
       <form className="login-card" onSubmit={handleSubmit}>
-        <div className="login-logo"><Car size={34} /></div>
+        <img className="login-logo" src={happyMotorLogo} alt="Happy Motor Driving School" />
         <h1>Happy Motor</h1>
         <p className="muted">Driving School Management</p>
 
