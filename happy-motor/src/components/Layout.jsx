@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
-import { LayoutDashboard, Users, Car, FileText, Wrench, Handshake, LogOut } from 'lucide-react'
+import { LayoutDashboard, Users, Car, FileText, Wrench, Handshake, LogOut, DatabaseBackup } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { downloadFullBackup } from '../lib/backup'
 import happyMotorLogo from '../assets/happy-motor-logo.png'
 
 const links = [
@@ -14,6 +16,17 @@ const links = [
 
 export default function Layout() {
   const { logout } = useAuth()
+  const [backingUp, setBackingUp] = useState(false)
+
+  const backup = async () => {
+    setBackingUp(true)
+    try {
+      await downloadFullBackup()
+    } catch (e) {
+      alert(`Backup failed. ${e.message}`)
+    }
+    setBackingUp(false)
+  }
 
   return (
     <div className="app">
@@ -30,6 +43,9 @@ export default function Layout() {
           ))}
         </nav>
         <div className="sidebar-footer">
+          <button className="nav logout" onClick={backup} disabled={backingUp}>
+            <DatabaseBackup size={20} /> <span>{backingUp ? 'Preparing...' : 'Full Backup'}</span>
+          </button>
           <button className="nav logout" onClick={logout}>
             <LogOut size={20} /> <span>Logout</span>
           </button>

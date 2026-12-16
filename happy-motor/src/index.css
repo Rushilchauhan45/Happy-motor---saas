@@ -148,3 +148,13 @@ th { background: #f4fafa; color: var(--muted); font-size: 12px; text-transform: 
 .badge.ok { background: #e3f6ea; color: #14803c; }
 .badge.warn { background: #fff1de; color: #b45f06; }
 .link-btn { background: none; border: 0; color: var(--primary); cursor: pointer; font-size: 14px; padding: 0; text-decoration: underline; }
+
+/* Dashboard */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.stat { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); }
+.stat span, .stat small { color: var(--muted); }
+.stat b { font-size: 28px; color: var(--primary); }
+.stat:hover { outline: 2px solid var(--primary); }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 14px; margin-top: 14px; }
+.charts .card { min-width: 0; }
+.charts h3 { margin: 0 0 12px; font-size: 16px; }
